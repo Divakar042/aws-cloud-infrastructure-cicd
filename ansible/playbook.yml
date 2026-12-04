@@ -1,0 +1,22 @@
+---
+- name: Configure Docker on the demo Ubuntu EC2 instance
+  hosts: web
+  become: true
+  gather_facts: true
+  tasks:
+    - name: Refresh apt package cache
+      ansible.builtin.apt:
+        update_cache: true
+        cache_valid_time: 3600
+    - name: Install Docker from Ubuntu repositories
+      ansible.builtin.apt:
+        name: docker.io
+        state: present
+    - name: Ensure Docker service is enabled and running
+      ansible.builtin.service:
+        name: docker
+        state: started
+        enabled: true
+    - name: Verify Docker CLI is available
+      ansible.builtin.command: docker --version
+      changed_when: false
