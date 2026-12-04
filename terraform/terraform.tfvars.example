@@ -1,0 +1,6 @@
+# Copy to terraform.tfvars and replace with your real public IPv4 /32.
+# This documentation IP is only an example and will not work.
+my_ip_cidr = "203.0.113.10/32"
+# Optional:
+# aws_region    = "ap-south-1"
+# instance_type = "t3.micro"
