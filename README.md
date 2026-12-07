@@ -28,9 +28,9 @@ Install Git, Docker, Terraform 1.6+, AWS CLI v2, and optionally Ansible. Command
     git clone https://github.com/Divakar042/aws-cloud-infrastructure-cicd.git
     cd aws-cloud-infrastructure-cicd
     docker build -t aws-devops-demo:local ./app
-    docker run --rm -d --name aws-devops-demo -p 8080:80 aws-devops-demo:local
+    docker run --rm -d --name aws-devops-demo -p 8081:80 aws-devops-demo:local
 
-Open http://localhost:8080, then stop the container with:
+Open http://localhost:8081, then stop the container with:
 
     docker stop aws-devops-demo
 
